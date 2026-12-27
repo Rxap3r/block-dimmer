@@ -87,6 +87,37 @@ class ConfigFileTest {
 				List.copyOf(config.blocks().keySet()));
 	}
 
+	/** Changing any of these names loses the settings of existing players. */
+	@Test
+	void theSavedFormatStaysTheSame() throws IOException {
+		DimConfig config = DimConfig.defaults();
+		config.preset("the_end").block("minecraft:obsidian").setEnabled(false);
+		new ConfigFile(path).save(config);
+		assertEquals("""
+				{
+				  "version": 1,
+				  "enabled": true,
+				  "globalDarkness": 45,
+				  "presets": {
+				    "the_end": {
+				      "enabled": false,
+				      "blocks": {
+				        "minecraft:obsidian": {
+				          "enabled": false
+				        }
+				      }
+				    }
+				  },
+				  "blocks": {
+				    "minecraft:gold_block": {
+				      "enabled": true,
+				      "darkness": 60
+				    }
+				  }
+				}
+				""", Files.readString(path));
+	}
+
 	@Test
 	void removingAllBlocksStaysThatWay() {
 		DimConfig config = DimConfig.defaults();

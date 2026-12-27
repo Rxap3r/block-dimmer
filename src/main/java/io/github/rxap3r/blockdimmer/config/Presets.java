@@ -19,8 +19,8 @@ public final class Presets {
 	public static final List<Preset> ALL = List.of(
 			new Blocks().add("gold_block", "diamond_block", "emerald_block", "redstone_block")
 					.area("mines_of_divan"),
-			new Blocks().add(PURE_ORES).add(ORES).add("nether_quartz_ore", "obsidian")
-					.gemstones("red", "orange", "purple", "lime", "light_blue", "yellow", "magenta")
+			new Blocks().gemstones("magenta", "red", "orange", "purple", "lime", "light_blue", "yellow")
+					.add(PURE_ORES).add(ORES).add("nether_quartz_ore", "obsidian")
 					.add("prismarine", "prismarine_bricks", "dark_prismarine", "light_blue_wool", "gray_wool",
 							"green_wool", "clay", "stone", "diorite", "granite", "andesite", "stone_bricks",
 							"mossy_stone_bricks", "cracked_stone_bricks", "chiseled_stone_bricks")

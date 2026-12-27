@@ -17,7 +17,7 @@ repositories {
 	}
 }
 
-// Starts the game tests with Sodium installed: ./gradlew runClientGameTest -PwithSodium
+// Starts the game tests with Sodium and Mod Menu installed: ./gradlew runClientGameTest -PwithSodium
 def withSodium = project.hasProperty('withSodium')
 
 fabricApi {
@@ -34,7 +34,11 @@ dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+	gametestCompileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 	if (withSodium) {
+		gametestRuntimeOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+		gametestRuntimeOnly "maven.modrinth:placeholder-api:${project.placeholder_api_version}"
 		gametestRuntimeOnly "maven.modrinth:sodium:${project.sodium_version}"
 	}
 

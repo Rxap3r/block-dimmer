@@ -1,6 +1,8 @@
 package io.github.rxap3r.blockdimmer;
 
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.minecraft.world.level.block.Block;
@@ -16,20 +18,31 @@ public final class DarknessTable {
 	}
 
 	/** The one entry of this block. It stays the same object for as long as the game runs. */
-	public static Entry entry(Block block) {
+	static Entry entry(Block block) {
 		return ENTRIES.computeIfAbsent(block, _ -> new Entry());
 	}
 
-	public static final class Entry {
+	/** Sets the darkness in percent of all blocks; those not in the map become normal. Returns what changed. */
+	static Set<Block> apply(Map<Block, Integer> darkness) {
+		darkness.keySet().forEach(DarknessTable::entry);
+		Set<Block> changed = new HashSet<>();
+		ENTRIES.forEach((block, entry) -> {
+			int multiplier = DimColor.multiplier(darkness.getOrDefault(block, 0));
+
+			if (entry.multiplier != multiplier) {
+				entry.multiplier = multiplier;
+				changed.add(block);
+			}
+		});
+		return changed;
+	}
+
+	static final class Entry {
 		// Written by the client thread, read by the chunk building threads.
 		private volatile int multiplier = DimColor.NO_CHANGE;
 
-		public int multiplier() {
+		int multiplier() {
 			return multiplier;
-		}
-
-		public void setDarkness(int percent) {
-			multiplier = DimColor.multiplier(percent);
 		}
 	}
 }

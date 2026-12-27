@@ -39,6 +39,7 @@ dependencies {
 	}
 
 	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+	testImplementation 'org.junit.jupiter:junit-jupiter-params:5.10.0' // same version as fabric-loader-junit uses
 }
 
 java {

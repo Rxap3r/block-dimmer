@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "block-dimmer",
+  "version": "${version}",
+  "name": "Block Dimmer",
+  "description": "Darkens blocks you choose, for eyes that hurt from bright blocks.",
+  "contact": {
+    "sources": "https://github.com/Rxap3r/block-dimmer"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.rxap3r.blockdimmer.BlockDimmerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.2",
+    "minecraft": "~${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

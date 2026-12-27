@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "block-dimmer-gametest",
+  "version": "1.0.0",
+  "name": "Block Dimmer game tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.rxap3r.blockdimmer.gametest.DarkeningGameTest"]
+  }
+}

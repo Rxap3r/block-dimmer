@@ -123,7 +123,9 @@ Start the game with the mod:
 - Releases are built by GitHub from `main`, never from a local file. The Release workflow stays
   manual.
 - Bug fixes are collected on `dev` and released together, not one by one.
-- Make a test build only when the owner asks. Artifacts use storage, so keep them a few days only.
+- Test builds are built by GitHub too: **Actions → Build and test → Run workflow** on `dev`. The jar
+  is on the run's page for 3 days. Only when the owner asks. Never send the owner a jar built in
+  the session.
 - Keep to two workflows, "Build and test" and "Release". Shared steps go in `.github/actions/`.
   Every job has a `timeout-minutes`.
 

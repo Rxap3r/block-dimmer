@@ -20,6 +20,8 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
+- First pull request into `main`. GitHub only offers the manual runs (test build, release) once the
+  workflow files are on `main`.
 - Decorative blocks for the SkyBlock area presets, from checks in the game.
 - Then the first release (stage 4 in `docs/PROJECT_PLAN.md`).
 

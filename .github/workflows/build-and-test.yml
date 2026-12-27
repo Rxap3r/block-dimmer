@@ -36,3 +36,15 @@ jobs:
         run: xvfb-run -a ./gradlew runClientGameTest
       - name: Check the darkening in the real game with Sodium
         run: xvfb-run -a ./gradlew runClientGameTest -PwithSodium
+      # Only for a test build: Actions -> Build and test -> Run workflow (branch: dev).
+      # The jar is then at the bottom of the run's page and is deleted after 3 days.
+      - name: Keep the jar as a test build
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: block-dimmer-test-build
+          path: |
+            build/libs/block-dimmer-*.jar
+            !build/libs/*-sources.jar
+          if-no-files-found: error
+          retention-days: 3

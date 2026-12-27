@@ -23,6 +23,11 @@ public final class MainScreen extends ListScreen {
 	}
 
 	@Override
+	Component switchName() {
+		return Component.translatable("block-dimmer.enabled");
+	}
+
+	@Override
 	boolean enabled() {
 		return config.enabled();
 	}

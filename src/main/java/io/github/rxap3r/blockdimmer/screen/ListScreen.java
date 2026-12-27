@@ -31,6 +31,9 @@ abstract class ListScreen extends Screen {
 		this.parent = parent;
 	}
 
+	/** What the switch at the top turns on and off. */
+	abstract Component switchName();
+
 	abstract boolean enabled();
 
 	abstract void setEnabled(boolean enabled);
@@ -78,7 +81,7 @@ abstract class ListScreen extends Screen {
 	}
 
 	void refresh() {
-		toggle.setMessage(CommonComponents.optionStatus(Component.translatable("block-dimmer.enabled"), enabled()));
+		toggle.setMessage(CommonComponents.optionStatus(switchName(), enabled()));
 		slider.refresh();
 		list.refresh();
 	}

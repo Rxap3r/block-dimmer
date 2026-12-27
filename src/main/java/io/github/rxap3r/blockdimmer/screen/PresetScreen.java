@@ -23,6 +23,11 @@ final class PresetScreen extends ListScreen {
 	}
 
 	@Override
+	Component switchName() {
+		return Component.translatable("block-dimmer.preset_enabled");
+	}
+
+	@Override
 	boolean enabled() {
 		return setting.enabled();
 	}

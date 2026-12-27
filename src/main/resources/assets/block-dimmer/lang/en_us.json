@@ -6,6 +6,7 @@
 
   "block-dimmer.title": "Block Dimmer",
   "block-dimmer.enabled": "Darkening",
+  "block-dimmer.preset_enabled": "This preset",
   "block-dimmer.on": "Block darkening: on",
   "block-dimmer.off": "Block darkening: off",
   "block-dimmer.global": "Global darkness: %s%%",
